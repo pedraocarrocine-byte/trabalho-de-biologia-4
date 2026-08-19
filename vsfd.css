@@ -1,0 +1,1230 @@
+/* ============================================================ */
+/* FOLHA DE ESTILOS - Trabalho de Biologia                      */
+/* Tema: Ácidos Nucleicos, DNA e RNA                           */
+/* ESTILO TÉCNICO / MODERNO (glassmorphism + neon)              */
+/* ============================================================ */
+
+/* ------------------------------------------------------------ */
+/* 0. FONTES                                                    */
+/* ------------------------------------------------------------ */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap');
+
+/* ------------------------------------------------------------ */
+/* 1. VARIÁVEIS GLOBAIS (cores, espaçamentos e tipografia)      */
+/* ------------------------------------------------------------ */
+:root {
+    /* Paleta tech (tema escuro padrão) */
+--bg: #05070f;                 /* fundo geral quase preto */
+    --bg-2: #0a0f1e;               /* fundo secundário */
+    --card: rgba(25, 35, 65, 0.35); /* cartões translúcidos bem transparentes (glass) */
+    --card-solid: rgba(16, 26, 48, 0.55);
+    --text: #dbe6ff;               /* texto principal claro */
+    --text-light: #8fa3c8;         /* texto secundário */
+    --muted: #5b6f96;
+    --primary: #35c7e4;            /* ciano neon */
+    --primary-2: #2f6fd6;
+    --accent: #a855f7;             /* roxo neon (DNA) */
+    --rna-color: #ff6b3d;          /* laranja neon (RNA) */
+    --success: #22d3a5;
+    --warning: #ffc200;
+    --border: rgba(0, 212, 255, 0.25);
+    --border-soft: rgba(140, 165, 220, 0.18);
+    --shadow: rgba(0, 0, 0, 0.6);
+    --glow-primary: 0 0 18px rgba(0, 212, 255, 0.45);
+    --glow-accent: 0 0 18px rgba(168, 85, 247, 0.45);
+    --glow-rna: 0 0 18px rgba(255, 107, 61, 0.45);
+--node-bg: rgba(16, 26, 48, 0.35);
+    --grid-color: rgba(0, 212, 255, 0.08);
+    --font-head: 'Orbitron', sans-serif;
+    --font-body: 'Space Grotesk', sans-serif;
+    --font-mono: 'Share Tech Mono', monospace;
+}
+
+/* Variáveis para o tema claro
+   (as cores AZUL do tema escuro viram AMARELO no modo claro) */
+body.light {
+    --bg: #fdf6e4;
+    --bg-2: #fdf3d8;
+    --card: rgba(255, 250, 235, 0.85);
+    --card-solid: #fff8e1;
+    --text: #3a2f1b;
+    --text-light: #7a6a45;
+    --muted: #a08a55;
+    --primary: #ffb300;
+    --primary-2: #e6a200;
+    --accent: #7c3aed;
+    --rna-color: #e8590c;
+    --border: rgba(255, 179, 0, 0.45);
+    --border-soft: rgba(200, 160, 40, 0.28);
+    --shadow: rgba(120, 90, 20, 0.18);
+    --glow-primary: 0 0 18px rgba(255, 179, 0, 0.45);
+    --glow-accent: 0 0 18px rgba(124, 58, 237, 0.35);
+    --glow-rna: 0 0 18px rgba(232, 89, 12, 0.35);
+    --node-bg: rgba(255, 250, 235, 0.95);
+    --grid-color: rgba(255, 179, 0, 0.16);
+}
+
+/* ------------------------------------------------------------ */
+/* 2. RESET BÁSICO E ESTILO GLOBAL                              */
+/* ------------------------------------------------------------ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    transition: background 0.5s ease, color 0.5s ease;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Fundo técnico animado: grade + brilho radial + partículas */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(0, 212, 255, 0.12), transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(168, 85, 247, 0.12), transparent 40%),
+        linear-gradient(var(--grid-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+    animation: gridPulse 8s ease-in-out infinite;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.25));
+    pointer-events: none;
+}
+
+/* Tema claro: fundo decorativo com brilhos quentes (amarelo/roxo suave) */
+body.light::before {
+    background:
+        radial-gradient(circle at 20% 20%, rgba(255, 179, 0, 0.14), transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(124, 58, 237, 0.12), transparent 40%),
+        linear-gradient(var(--grid-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+}
+
+/* Tema claro: sem sombreamento escuro no rodapé do body */
+body.light::after {
+    background: linear-gradient(180deg, transparent, rgba(120, 90, 20, 0.08));
+}
+
+@keyframes gridPulse {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+}
+
+/* Barra de rolagem personalizada (tech) */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-2);
+}
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(var(--primary), var(--accent));
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+}
+
+::selection {
+    background: var(--primary);
+    color: #000;
+}
+
+/* ------------------------------------------------------------ */
+/* 3. CABEÇALHO DO SITE (header)                                */
+/* ------------------------------------------------------------ */
+.site-header {
+    background:
+        linear-gradient(135deg, rgba(0, 32, 64, 0.55), rgba(40, 8, 80, 0.55)),
+        repeating-linear-gradient(45deg, transparent, transparent 8px, rgba(0,212,255,0.05) 8px, rgba(0,212,255,0.05) 9px);
+color: #fff;
+    padding: 3rem 1.5rem;
+    text-align: center;
+}
+
+/* Linha de varredura tecnológica no topo do header */
+.site-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--primary), transparent);
+    animation: scan 4s linear infinite;
+}
+
+@keyframes scan {
+    0% { left: -60%; }
+    100% { left: 120%; }
+}
+
+.site-header h1 {
+    font-family: var(--font-head);
+    font-size: 2.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, var(--primary), var(--accent), var(--primary));
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientShift 4s linear infinite;
+    text-shadow: var(--glow-primary);
+    filter: drop-shadow(0 0 12px rgba(0, 212, 255, 0.4));
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% center; }
+    100% { background-position: 200% center; }
+}
+
+.site-header .subtitle {
+    margin-top: 0.6rem;
+    font-weight: 300;
+    opacity: 0.95;
+    font-family: var(--font-mono);
+    letter-spacing: 1px;
+    color: #bcd6ff;
+}
+
+.site-header .subtitle strong {
+    color: var(--primary);
+    text-shadow: var(--glow-primary);
+}
+
+/* Tema claro: cabeçalho com fundo quente e texto escuro legível */
+body.light .site-header {
+    background:
+        linear-gradient(135deg, rgba(255, 179, 0, 0.22), rgba(168, 85, 247, 0.18)),
+        repeating-linear-gradient(45deg, transparent, transparent 8px, rgba(255,179,0,0.06) 8px, rgba(255,179,0,0.06) 9px);
+    color: var(--text);
+}
+
+body.light .site-header .subtitle {
+    color: var(--text-light);
+}
+
+/* Tema claro: botão de alternar tema */
+body.light .btn-toggle {
+    background: rgba(255, 179, 0, 0.15);
+    color: var(--text);
+    box-shadow: var(--glow-primary);
+}
+body.light .btn-toggle:hover {
+    background: rgba(255, 179, 0, 0.3);
+    color: var(--text);
+}
+
+/* Tema claro: foco do campo de busca */
+body.light .search-input:focus {
+    background: rgba(255, 179, 0, 0.12);
+    box-shadow: var(--glow-primary);
+    border-color: var(--primary);
+}
+
+/* Controles (modo escuro + busca) posicionados no canto */
+.controls {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+/* Botão de alternar modo escuro/claro */
+.btn-toggle {
+    background: rgba(0, 212, 255, 0.12);
+    border: 1px solid var(--border);
+    color: #fff;
+    font-size: 1.2rem;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.3s ease, background 0.3s ease;
+    backdrop-filter: blur(6px);
+    box-shadow: var(--glow-primary);
+}
+
+.btn-toggle:hover {
+    transform: scale(1.12) rotate(8deg);
+    background: rgba(0, 212, 255, 0.3);
+    box-shadow: 0 0 25px rgba(0, 212, 255, 0.6);
+}
+
+/* Campo de busca */
+.search-input {
+    padding: 0.6rem 1.2rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: rgba(0, 20, 40, 0.6);
+    color: #fff;
+    outline: none;
+    width: 200px;
+    font-family: var(--font-mono);
+    transition: width 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    backdrop-filter: blur(6px);
+}
+
+body.light .search-input {
+    background: rgba(255, 255, 255, 0.6);
+    color: var(--text);
+}
+
+.search-input::placeholder {
+    color: var(--muted);
+}
+
+.search-input:focus {
+    width: 260px;
+    background: rgba(0, 212, 255, 0.12);
+    box-shadow: var(--glow-primary);
+    border-color: var(--primary);
+}
+
+/* ------------------------------------------------------------ */
+/* 4. NAVEGAÇÃO INTERNA                                         */
+/* ------------------------------------------------------------ */
+.nav-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    padding: 0.9rem;
+    background: rgba(10, 15, 30, 0.4);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Links da navegação */
+.nav-links a {
+    text-decoration: none;
+    color: var(--text);
+    padding: 0.5rem 1.1rem;
+    border-radius: 10px;
+    border: 1px solid var(--border-soft);
+    transition: all 0.3s ease;
+    font-weight: 500;
+    font-size: 0.95rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-links a::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+
+.nav-links a:hover {
+    background: rgba(0, 212, 255, 0.12);
+    color: var(--primary);
+    border-color: var(--primary);
+    box-shadow: var(--glow-primary);
+    transform: translateY(-2px);
+}
+
+.nav-links a:hover::before {
+    transform: scaleX(1);
+}
+
+/* Tema claro: menu de navegação com fundo claro */
+body.light .nav-links {
+    background: rgba(255, 250, 235, 0.75);
+    border-bottom: 1px solid var(--border-soft);
+    box-shadow: 0 4px 20px rgba(120, 90, 20, 0.15);
+}
+
+body.light .nav-links a {
+    color: var(--text);
+    border-color: var(--border-soft);
+}
+
+body.light .nav-links a:hover {
+    background: rgba(255, 179, 0, 0.15);
+    color: var(--primary);
+    border-color: var(--primary);
+    box-shadow: var(--glow-primary);
+}
+
+/* ------------------------------------------------------------ */
+/* 5. SEÇÃO DO MAPA CONCEITUAL                                  */
+/* ------------------------------------------------------------ */
+.map-section {
+    padding: 1rem 1rem 1.5rem;
+    text-align: center;
+}
+
+.map-section h2 {
+    margin-bottom: 0.5rem;
+    color: var(--primary);
+    font-family: var(--font-head);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-shadow: var(--glow-primary);
+}
+
+.map-hint {
+    color: var(--text-light);
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+    font-family: var(--font-mono);
+}
+
+/* Botões de controle do mapa (zoom) */
+.map-controls {
+    display: flex;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+}
+
+.zoom-btn {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    backdrop-filter: blur(8px);
+    color: var(--text);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.3s ease, background 0.3s ease;
+    box-shadow: 0 4px 15px var(--shadow);
+}
+
+.zoom-btn:hover {
+    transform: scale(1.12) translateY(-3px);
+    background: rgba(0, 212, 255, 0.15);
+    color: var(--primary);
+    box-shadow: var(--glow-primary);
+    border-color: var(--primary);
+}
+
+/* Contêiner externo do mapa (área de visualização com scroll) */
+.map-wrapper {
+    position: relative;
+    max-width: 100%;
+    width: 100%;
+    height: calc(100vh - 60px);
+    min-height: 480px;
+    overflow: auto;
+    border-radius: 18px;
+    box-shadow: 0 0 0 1px var(--border), 0 20px 50px var(--shadow), var(--glow-primary);
+    margin: 0 auto;
+    border: 1px solid var(--border);
+    scroll-behavior: smooth;
+background: rgba(10, 15, 30, 0.35);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+}
+
+/* Tema claro: fundo do mapa claro */
+body.light .map-wrapper {
+    background: rgba(253, 246, 228, 0.6);
+    box-shadow: 0 0 0 1px var(--border), 0 20px 50px var(--shadow), var(--glow-primary);
+}
+
+/* Moldura HUD (cantos técnicos) envolvendo o mapa */
+.map-wrapper::before,
+.map-wrapper::after {
+    content: '';
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    z-index: 5;
+    pointer-events: none;
+    opacity: 0.85;
+}
+.map-wrapper::before {
+    top: -1px;
+    left: -1px;
+    border-top: 3px solid var(--primary);
+    border-left: 3px solid var(--primary);
+    border-top-left-radius: 18px;
+    filter: drop-shadow(0 0 6px var(--primary));
+}
+.map-wrapper::after {
+    bottom: -1px;
+    right: -1px;
+    border-bottom: 3px solid var(--primary);
+    border-right: 3px solid var(--primary);
+    border-bottom-right-radius: 18px;
+    filter: drop-shadow(0 0 6px var(--primary));
+}
+
+/* Barra de modo/debug (HUD) sobre o mapa */
+.map-wrapper .map-hud-bar {
+    position: sticky;
+    top: 0;
+    left: 0;
+    z-index: 6;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.35rem 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    color: var(--text-light);
+    background: linear-gradient(180deg, rgba(5, 7, 15, 0.9), rgba(5, 7, 15, 0.4));
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(6px);
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+body.light .map-wrapper .map-hud-bar {
+    background: linear-gradient(180deg, rgba(253, 246, 228, 0.9), rgba(253, 246, 228, 0.8));
+}
+.map-wrapper .map-hud-bar .hud-status {
+    color: var(--primary);
+    text-shadow: var(--glow-primary);
+    font-weight: 700;
+}
+.map-wrapper .map-hud-bar .hud-cursor {
+    opacity: 0.8;
+}
+
+/* Contêiner interno onde o fluxograma é desenhado */
+.map-container {
+    background:
+        linear-gradient(var(--grid-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-color) 1px, transparent 1px),
+        var(--bg-2);
+    background-size: 80px 80px;
+    width: 12000px;
+    height: 7000px;
+    position: relative;
+    overflow: hidden;
+    cursor: grab;
+    user-select: none;
+    border-radius: 18px;
+}
+
+.map-container.is-panning {
+    cursor: grabbing;
+}
+
+/* Conteúdo interno escalável do mapa */
+.map-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: 0 0;
+    width: 12000px;
+    height: 7000px;
+}
+
+/* Controles de navegação esquerda/direita do mapa */
+.scroll-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.scroll-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    backdrop-filter: blur(8px);
+    color: var(--text);
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.3s ease, background 0.3s ease;
+    box-shadow: 0 4px 15px var(--shadow); 
+}
+
+.scroll-btn:hover {
+    transform: scale(1.12);
+    background: rgba(168, 85, 247, 0.15);
+    color: var(--accent);
+    box-shadow: var(--glow-accent);
+    border-color: var(--accent);
+}
+
+.scroll-hint {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    font-family: var(--font-mono);
+}
+
+/* Legenda dos tipos de nós do mapa */
+.map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+    color: var(--text-light);
+}
+
+.legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.8rem;
+    background: var(--card);
+    border: 1px solid var(--border-soft);
+    border-radius: 30px;
+    backdrop-filter: blur(6px);
+}
+
+/* Pontos coloridos da legenda */
+.legend-dot {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    box-shadow: 0 0 8px currentColor;
+}
+
+.dot-root { background: var(--primary); color: var(--primary); }
+.dot-dna { background: var(--node-bg); border-color: var(--accent); color: var(--accent); }
+.dot-rna { background: var(--node-bg); border-color: var(--rna-color); color: var(--rna-color); }
+.dot-process {
+    background: linear-gradient(135deg, var(--primary), var(--rna-color));
+    color: var(--primary);
+}
+.dot-sub { background: var(--node-bg); border-color: var(--primary); color: var(--primary); }
+
+/* Os nós do mapa */
+.map-node {
+    position: absolute;
+    background: var(--node-bg);
+    border: 2px solid var(--primary);
+    border-radius: 14px;
+    padding: 1.8rem 2.6rem;
+    cursor: pointer;
+    text-align: center;
+    box-shadow: 0 6px 20px var(--shadow), 0 0 0 0 rgba(0, 212, 255, 0);
+    transition: transform 0.25s cubic-bezier(.2,.8,.3,1.4), box-shadow 0.25s ease, border-color 0.25s ease;
+    max-width: 420px;
+    user-select: none;
+    z-index: 2;
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+    border-left: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.map-node:hover {
+    transform: scale(1.16) translateY(-8px);
+    box-shadow: 0 18px 40px var(--shadow), var(--glow-primary);
+    border-color: var(--primary);
+}
+
+.map-node .node-title {
+    font-weight: 700;
+    font-size: 1.45rem;
+    color: var(--text);
+    font-family: var(--font-head);
+    letter-spacing: 0.5px;
+}
+
+.map-node .node-sub {
+    font-size: 1.12rem;
+    color: var(--text-light);
+    font-family: var(--font-mono);
+}
+
+/* Variações de cor por tipo de nó */
+.map-node.type-dna {
+    border-color: var(--accent);
+    box-shadow: 0 6px 20px var(--shadow), 0 0 0 0 rgba(168, 85, 247, 0);
+}
+.map-node.type-dna:hover {
+    box-shadow: 0 14px 30px var(--shadow), var(--glow-accent);
+}
+
+.map-node.type-rna {
+    border-color: var(--rna-color);
+    box-shadow: 0 6px 20px var(--shadow), 0 0 0 0 rgba(255, 107, 61, 0);
+}
+.map-node.type-rna:hover {
+    box-shadow: 0 14px 30px var(--shadow), var(--glow-rna);
+}
+
+/* Nós de processos (transcrição, tradução) com fundo em degradê */
+.map-node.type-process {
+    background: linear-gradient(135deg, rgba(0,212,255,0.85), rgba(255,107,61,0.85));
+    border-color: transparent;
+}
+
+.map-node.type-process .node-title,
+.map-node.type-process .node-sub {
+    color: #fff;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+}
+
+.map-node.type-root {
+    background: linear-gradient(135deg, #00d4ff, #0072ff);
+    border-color: transparent;
+    box-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+}
+
+.map-node.type-root .node-title,
+.map-node.type-root .node-sub {
+    color: #fff;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+}
+
+/* Grupos temáticos com cores distintas (não removem cartões) */
+.map-node.group-micro {
+    border-color: #7ee7a6;
+    box-shadow: 0 8px 30px rgba(126, 231, 166, 0.12), 0 0 18px rgba(126,231,166,0.06);
+}
+.map-node.group-micro:hover { box-shadow: 0 18px 40px rgba(126, 231, 166, 0.18), 0 0 30px rgba(126,231,166,0.12); }
+
+.map-node.group-genetic {
+    border-color: var(--accent);
+    box-shadow: 0 8px 30px rgba(168,85,247,0.12), 0 0 18px rgba(168,85,247,0.06);
+}
+.map-node.group-genetic:hover { box-shadow: 0 18px 40px rgba(168,85,247,0.18), var(--glow-accent); }
+
+.map-node.group-disease {
+    border-color: #ff6b6b;
+    box-shadow: 0 8px 30px rgba(255,107,107,0.10), 0 0 18px rgba(255,107,107,0.05);
+}
+.map-node.group-disease:hover { box-shadow: 0 18px 40px rgba(255,107,107,0.16); }
+
+.map-node.group-immune {
+    border-color: #ffd166;
+    box-shadow: 0 8px 30px rgba(255,209,102,0.10), 0 0 18px rgba(255,209,102,0.05);
+}
+.map-node.group-immune:hover { box-shadow: 0 18px 40px rgba(255,209,102,0.16); }
+
+.map-node.group-vaccine {
+    border-color: #59c3ff;
+    box-shadow: 0 8px 30px rgba(89,195,255,0.10), 0 0 18px rgba(89,195,255,0.05);
+}
+.map-node.group-vaccine:hover { box-shadow: 0 18px 40px rgba(89,195,255,0.16); }
+
+.map-node.group-biotech {
+    border-color: #a78bfa;
+    box-shadow: 0 8px 30px rgba(167,139,250,0.10), 0 0 18px rgba(167,139,250,0.05);
+}
+.map-node.group-biotech:hover { box-shadow: 0 18px 40px rgba(167,139,250,0.16); }
+
+.map-node.group-other {
+    border-color: var(--primary-2);
+    box-shadow: 0 8px 30px rgba(47,111,214,0.08);
+}
+
+/* Caixa de grupo (fundo suave atrás dos nós de cada grupo) */
+
+
+/* Nó destacado durante a busca */
+.map-node.highlight {
+    animation: highlightPulse 1s ease infinite;
+    border-color: var(--warning);
+}
+
+@keyframes highlightPulse {
+    0%, 100% { box-shadow: 0 0 0 4px rgba(255, 194, 0, 0.6); }
+    50% { box-shadow: 0 0 0 10px rgba(255, 194, 0, 0); }
+}
+
+/* Nós esmaecidos durante a busca (não correspondem ao termo pesquisado) */
+.map-node.dimmed {
+    opacity: 0.2;
+    filter: grayscale(0.7);
+    transition: opacity 0.3s ease, filter 0.3s ease;
+}
+
+/* Termo sublinhado durante a busca (dentro dos cards de informação) */
+mark.search-mark {
+    background: rgba(255, 194, 0, 0.35);
+    color: inherit;
+    border-bottom: 2px solid var(--warning, #ffc200);
+    border-radius: 3px;
+    padding: 0 2px;
+    font-weight: 600;
+}
+
+/* Linhas de conexão (SVG) */
+.map-connection {
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+    overflow: visible;
+}
+
+.map-connection path {
+    stroke: var(--primary);
+    stroke-width: 3;
+    fill: none;
+    opacity: 0.92;
+}
+
+/* Rótulos de verbos nas conexões */
+.map-verb {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    background: rgba(10, 15, 30, 0.8);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 0.28rem 0.75rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: lowercase;
+    font-family: var(--font-mono);
+    z-index: 3;
+    white-space: nowrap;
+    box-shadow: 0 0 14px rgba(0, 212, 255, 0.15);
+    pointer-events: none;
+    user-select: none;
+    backdrop-filter: blur(6px);
+}
+
+/* ------------------------------------------------------------ */
+/* 6. SEÇÕES DE INFORMAÇÃO                                      */
+/* ------------------------------------------------------------ */
+.info-section {
+    position: relative;
+    max-width: 940px;
+    margin: 2rem auto;
+    padding: 2.5rem;
+    background: var(--card);
+    backdrop-filter: blur(22px) saturate(170%);
+    -webkit-backdrop-filter: blur(22px) saturate(170%);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 12px 40px var(--shadow), inset 0 0 40px rgba(0, 212, 255, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+/* Linha de brilho decorativa no topo de cada card */
+.info-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--accent), var(--rna-color));
+}
+
+/* Canto técnico decorativo */
+.info-section::after {
+    content: '';
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 18px;
+    height: 18px;
+    border-top: 2px solid var(--primary);
+    border-right: 2px solid var(--primary);
+    opacity: 0.5;
+}
+
+.info-section:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 50px var(--shadow), var(--glow-primary);
+}
+
+.info-section h2 {
+    color: var(--primary);
+    margin-bottom: 1.2rem;
+    font-family: var(--font-head);
+    letter-spacing: 1px;
+}
+
+.info-section p {
+    margin-bottom: 1rem;
+    color: var(--text);
+}
+
+.info-section strong {
+    color: var(--primary);
+}
+
+.info-section em {
+    color: var(--accent);
+}
+
+/* Lista de informações */
+.info-list {
+    margin: 1rem 0 1.5rem 1.5rem;
+    list-style: none;
+}
+
+.info-list li {
+    margin-bottom: 0.7rem;
+    padding-left: 1.5rem;
+    position: relative;
+}
+
+/* Marcador técnico nas listas */
+.info-list li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--primary);
+    font-weight: bold;
+    text-shadow: var(--glow-primary);
+}
+
+.info-list li strong {
+    color: var(--accent);
+}
+
+/* Cor específica para a seção do DNA */
+.dna-section h2 { color: var(--accent); }
+.dna-section::before {
+    background: linear-gradient(90deg, var(--accent), var(--primary), var(--accent));
+}
+.dna-section .info-list li::before { color: var(--accent); text-shadow: var(--glow-accent); }
+
+/* Cor específica para a seção do RNA */
+.rna-section h2 { color: var(--rna-color); }
+.rna-section::before {
+    background: linear-gradient(90deg, var(--rna-color), var(--primary), var(--rna-color));
+}
+.rna-section .info-list li::before { color: var(--rna-color); text-shadow: var(--glow-rna); }
+
+/* Links externos embutidos */
+.external-link,
+.modal-link {
+    display: inline-block;
+    color: var(--primary);
+    font-weight: 600;
+    font-family: var(--font-mono);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    padding: 0.45rem 1rem;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    background: rgba(0, 212, 255, 0.06);
+}
+
+.external-link:hover,
+.modal-link:hover {
+    color: #fff;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    border-color: transparent;
+    box-shadow: var(--glow-primary);
+    transform: translateY(-2px);
+}
+
+/* ------------------------------------------------------------ */
+/* 7. RECURSOS (links externos)                                 */
+/* ------------------------------------------------------------ */
+.resource-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+/* Cartões de cada recurso externo */
+.resource-list a {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 1.2rem;
+    background: var(--card);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 500;
+    transition: transform 0.3s cubic-bezier(.2,.8,.3,1.3), box-shadow 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+
+.resource-list a::before {
+    content: '🔗';
+    font-size: 1.1rem;
+}
+
+.resource-list a:hover {
+    transform: translateY(-6px) scale(1.02);
+    background: linear-gradient(135deg, rgba(0,212,255,0.15), rgba(168,85,247,0.15));
+    color: var(--primary);
+    box-shadow: var(--glow-primary);
+    border-color: var(--primary);
+}
+
+/* ------------------------------------------------------------ */
+/* 8. RODAPÉ                                                    */
+/* ------------------------------------------------------------ */
+.site-footer {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: var(--text-light);
+    border-top: 1px solid var(--border-soft);
+    margin-top: 3rem;
+    font-family: var(--font-mono);
+    background: var(--bg-2);
+}
+
+.site-footer small {
+    color: var(--muted);
+}
+
+/* ------------------------------------------------------------ */
+/* 9. MODAL (pop-up de detalhes)                                */
+/* ------------------------------------------------------------ */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 6, 15, 0.85);
+    backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 1rem;
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+.modal-box {
+    background: var(--card-solid);
+    color: var(--text);
+    border-radius: 20px;
+    padding: 2.5rem;
+    max-width: 480px;
+    width: 100%;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), var(--glow-primary);
+    animation: modalIn 0.35s cubic-bezier(.2,.9,.3,1.3);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    overflow: hidden;
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+}
+
+/* Linha brilhante no topo do modal */
+.modal-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+}
+
+@keyframes modalIn {
+    from {
+        opacity: 0;
+        transform: scale(0.6) rotateX(20deg);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) rotateX(0);
+    }
+}
+
+.modal-box h3 {
+    margin-bottom: 0.8rem;
+    color: var(--primary);
+    font-family: var(--font-head);
+    letter-spacing: 1px;
+}
+
+.modal-close {
+    position: absolute;
+    top: 0.8rem;
+    right: 0.8rem;
+    background: none;
+    border: none;
+    font-size: 1.3rem;
+    cursor: pointer;
+    color: var(--text-light);
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.modal-close:hover {
+    color: var(--rna-color);
+    transform: rotate(90deg);
+}
+
+/* ------------------------------------------------------------ */
+/* 10. RESPONSIVIDADE (telas menores)                           */
+/* ------------------------------------------------------------ */
+@media (max-width: 768px) {
+    .site-header h1 {
+        font-size: 1.9rem;
+    }
+
+    .controls {
+        position: static;
+        justify-content: center;
+        margin-top: 1rem;
+    }
+
+    .search-input,
+    .search-input:focus {
+        width: 100%;
+        max-width: 220px;
+    }
+
+    .map-wrapper {
+        height: 480px;
+    }
+
+    .info-section {
+        padding: 1.8rem;
+        margin: 1rem;
+    }
+}
+
+/* ------------------------------------------------------------ */
+/* ANIMATE.CSS (bounce)                                         */
+/* ------------------------------------------------------------ */
+.animate__animated.animate__bounce {
+  --animate-duration: 1.2s;
+}
+
+/* ------------------------------------------------------------ */
+/* ANIMAÇÃO DE CLIQUE NOS CARDS (pop suave)                     */
+/* ------------------------------------------------------------ */
+.info-section.card-pop {
+    animation: cardPop 0.4s cubic-bezier(.2,.9,.3,1.3);
+}
+
+@keyframes cardPop {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.03); box-shadow: 0 12px 40px var(--shadow), var(--glow-primary); }
+    100% { transform: scale(1); box-shadow: 0 12px 40px var(--shadow); }
+}
+
+/* ------------------------------------------------------------ */
+/* REVEAL (APPARECER) DAS SEÇÕES AO ROLAR                      */
+/* ------------------------------------------------------------ */
+.reveal {
+    opacity: 0;
+    transform: translateY(50px) scale(0.96);
+    transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.2,.8,.3,1);
+}
+
+.reveal.revealed {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* ------------------------------------------------------------ */
+/* SEÇÃO DE ANIMAÇÕES                                           */
+/* ------------------------------------------------------------ */
+.animacao-section {
+    text-align: center;
+}
+
+.animacao-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+    min-height: 120px;
+}
+
+.animacao-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 120px;
+    border: 2px dashed var(--border);
+    border-radius: 16px;
+    color: var(--text-light);
+    font-size: 1.1rem;
+    background: var(--bg-2);
+    font-family: var(--font-mono);
+}
+
+/* ------------------------------------------------------------ */
+/* TELA CHEIA (fullscreen) DO MAPA                              */
+/* ------------------------------------------------------------ */
+.map-wrapper.map-fullscreen {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    max-width: 100vw;
+    z-index: 900;
+    border-radius: 0;
+    border: none;
+    margin: 1rem;
+    box-shadow: none;
+}
+
+/* ------------------------------------------------------------ */
+/* BOTÃO DE SAIR DA TELA CHEIA                                  */
+/* ------------------------------------------------------------ */
+.fullscreen-exit {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    z-index: 950;
+    display: none;
+    padding: 0.6rem 1.2rem;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    background: var(--card);
+    backdrop-filter: blur(8px);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 20px var(--shadow);
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.fullscreen-exit:hover {
+    transform: scale(1.06);
+    box-shadow: var(--glow-accent);
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.map-wrapper.map-fullscreen .fullscreen-exit {
+    display: block;
+}

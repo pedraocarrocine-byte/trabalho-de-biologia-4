@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!-- ============================================= -->
+    <!-- CABEÇALHO DO DOCUMENTO: metadados e conexões  -->
+    <!-- ============================================= -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ácidos Nucleicos · DNA e RNA · Mapa Conceitual</title>
+
+    <!-- Conexão com a folha de estilos (CSS) -->
+    <link rel="stylesheet" href="vsfd.css">
+
+<!-- Fonte externa do Google Fonts (link para navegador externo) -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dark">
+
+    <!-- ============================================= -->
+    <!-- CABEÇALHO DO SITE (header)                    -->
+    <!-- ============================================= -->
+    <header class="site-header">
+            <div class="header-content">
+<h1 class="animate__animated animate__bounce">Ácidos Nucleicos</h1>
+            <p class="subtitle">Mapa conceitual interativo sobre <strong>DNA</strong> e <strong>RNA</strong> e suas funções</p>
+        </div>
+
+<!-- Barra de controle lateral (modo escuro + busca) -->
+        <div class="controls">
+            <!-- Botão para alternar modo escuro/claro -->
+            <button id="darkModeBtn" class="btn-toggle" title="Alternar modo escuro">🌙</button>
+            <!-- Campo de busca do mapa -->
+            <input type="text" id="searchInput" class="search-input" placeholder="🔍 Buscar no mapa...">
+        </div>
+    </header>
+
+    <!-- ============================================= -->
+    <!-- NAVEGAÇÃO INTERNA (âncoras para as seções)    -->
+    <!-- ============================================= -->
+<nav class="nav-links">
+        <a href="#mapa">🗺️ Mapa</a>
+        <a href="#nucleotideos">🧬 Nucleotídeos</a>
+        <a href="#dna">🧩 DNA</a>
+        <a href="#dogma">📖 Dogma</a>
+        <a href="#sintese">⚙️ Síntese</a>
+        <a href="#rna">🧪 RNA</a>
+        <a href="#novos">🧬 Genética</a>
+        <a href="#recursos">📚 Recursos</a>
+    </nav>
+
+    <!-- ============================================= -->
+    <!-- SEÇÃO DO MAPA CONCEITUAL / FLUXOGRAMA        -->
+    <!-- ============================================= -->
+    <section id="mapa" class="map-section">
+        <h2>Mapa Conceitual Interativo</h2>
+<p class="map-hint">💡 Clique em cada nó para ver os detalhes · use os botões ← → ou o scroll do mouse para explorar · <strong>Ctrl + scroll</strong> para dar zoom · ⛶ para tela cheia</p>
+
+<!-- Controles do mapa (zoom) -->
+        <div class="map-controls">
+            <button class="zoom-btn" id="zoomIn">➕</button>
+            <button class="zoom-btn" id="zoomOut">➖</button>
+            <button class="zoom-btn" id="resetView">🔄</button>
+            <button class="zoom-btn" id="fullscreenBtn" title="Tela cheia">⛶</button>
+        </div>
+
+<!-- Barra de navegação esquerda/direita do mapa -->
+        <div class="scroll-controls">
+            <button class="scroll-btn" id="scrollLeft">←</button>
+            <span class="scroll-hint"> use os botões para explorar · Clique em cada nó para ver os detalhes</span>
+            <button class="scroll-btn" id="scrollRight">→</button>
+        </div>
+
+        <!-- Legenda dos tipos de nós do mapa -->
+        <div class="map-legend">
+            <span class="legend-item"><i class="legend-dot dot-root"></i> Tema central</span>
+            <span class="legend-item"><i class="legend-dot dot-dna"></i> DNA</span>
+            <span class="legend-item"><i class="legend-dot dot-rna"></i> RNA</span>
+            <span class="legend-item"><i class="legend-dot dot-process"></i> Processo</span>
+            <span class="legend-item"><i class="legend-dot dot-sub"></i> Conceito</span>
+        </div>
+
+<!-- Área onde o mapa é desenhado (com scroll horizontal e vertical) -->
+<div class="map-wrapper" id="mapWrapper">
+            <!-- Barra HUD (modo técnico) sobre o mapa -->
+            <div class="map-hud-bar">
+                <span class="hud-status">● SISTEMA ONLINE</span>
+                <span class="hud-cursor">DNA · RNA — fluxo genético</span>
+                <span class="hud-coords" id="hudCoords">X:0000 Y:0000</span>
+            </div>
+            <!-- Botão para sair da tela cheia (aparece apenas em fullscreen) -->
+            <button id="fullscreenExit" class="fullscreen-exit" title="Sair da tela cheia">✖ Sair</button>
+            <div id="mapContainer" class="map-container">
+                <!-- Conteúdo interno escalável (nós + conexões são gerados via JS) -->
+                <div id="mapContent" class="map-content"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- SEÇÃO: NUCLEOTÍDEOS (unidade básica)         -->
+    <!-- ============================================= -->
+    <section id="nucleotideos" class="info-section">
+        <h2>🧬 Nucleotídeos: a unidade básica</h2>
+        <p>
+            Os ácidos nucleicos são formados por cadeias de <strong>nucleotídeos</strong>.
+            Cada nucleotídeo é composto por três partes:
+        </p>
+        <ul class="info-list">
+            <li><strong>Fosfato</strong> — grupo químico que liga os nucleotídeos entre si.</li>
+            <li><strong>Açúcar (pentose)</strong> — desoxirribose (no DNA) ou ribose (no RNA).</li>
+            <li><strong>Base nitrogenada</strong> — Adenina, Guanina, Citosina, Timina (DNA) ou Uracila (RNA).</li>
+        </ul>
+<!-- Link externo para fonte sobre nucleotídeos -->
+        <a class="external-link" href="https://brasilescola.uol.com.br/biologia/acidos-nucleicos.htm" target="_blank" rel="noopener">
+            🔗 Saiba mais sobre nucleotídeos (Brasil Escola)
+        </a>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- SEÇÃO: DNA                                   -->
+    <!-- ============================================= -->
+    <section id="dna" class="info-section dna-section">
+        <h2>🧩 DNA — Ácido Desoxirribonucleico</h2>
+        <p>
+            O DNA é a molécula que <strong>armazena a informação genética</strong> dos seres vivos.
+            Ele possui uma estrutura de <strong>dupla hélice</strong>.
+        </p>
+        <ul class="info-list">
+            <li><strong>Estrutura:</strong> dupla fita (dupla hélice) de nucleotídeos.</li>
+            <li><strong>Açúcar:</strong> desoxirribose.</li>
+            <li><strong>Bases:</strong> Adenina (A), Timina (T), Citosina (C) e Guanina (G).</li>
+            <li><strong>Função:</strong> armazenar e transmitir a informação genética.</li>
+            <li><strong>Localização:</strong> principalmente no núcleo da célula.</li>
+        </ul>
+<!-- Link externo para fonte sobre DNA -->
+        <a class="external-link" href="https://brasilescola.uol.com.br/biologia/dna.htm" target="_blank" rel="noopener">
+            🔗 Saiba mais sobre DNA (Brasil Escola)
+        </a>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- SEÇÃO: DOGMA CENTRAL (fluxo da informação)   -->
+    <!-- ============================================= -->
+    <section id="dogma" class="info-section">
+        <h2>📖 Dogma Central da Biologia Molecular</h2>
+        <p>
+            O <strong>dogma central</strong> descreve o fluxo da informação genética dentro da célula:
+        </p>
+        <ul class="info-list">
+            <li><strong>DNA → RNA</strong> — Transcrição (cópia da informação em mRNA).</li>
+            <li><strong>RNA → Proteína</strong> — Tradução (leitura do mRNA e formação da proteína).</li>
+            <li><strong>DNA → DNA</strong> — Replicação (duplicação do material genético).</li>
+        </ul>
+<!-- Link externo para fonte sobre o dogma central -->
+        <a class="external-link" href="https://brasilescola.uol.com.br/biologia/acidos-nucleicos.htm" target="_blank" rel="noopener">
+            🔗 Saiba mais sobre o Dogma Central (Brasil Escola)
+        </a>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- SEÇÃO: TRANSCRIÇÃO E TRADUÇÃO                 -->
+    <!-- ============================================= -->
+    <section id="sintese" class="info-section">
+        <h2>⚙️ Síntese de Proteínas: Transcrição e Tradução</h2>
+        <p>
+            A síntese de proteínas ocorre em duas etapas principais:
+        </p>
+        <ul class="info-list">
+            <li>
+                <strong>Transcrição</strong> — no <em>núcleo</em>, a enzima RNA polimerase lê o DNA
+                e produz o RNA mensageiro (mRNA), que carrega a instrução genética.
+            </li>
+            <li>
+                <strong>Tradução</strong> — no <em>ribossomo</em> (citoplasma), o mRNA é lido em códigons
+                (trincas de bases) e o tRNA entrega os aminoácidos na ordem correta,
+                formando a cadeia proteica.
+            </li>
+        </ul>
+<!-- Links externos para fontes sobre transcrição e tradução -->
+        <a class="external-link" href="https://brasilescola.uol.com.br/biologia/transcricao.htm" target="_blank" rel="noopener">
+            🔗 Transcrição (Brasil Escola)
+        </a>
+        <span style="display:inline-block; width:1rem;"></span>
+        <a class="external-link" href="https://brasilescola.uol.com.br/biologia/sintese-proteica.htm" target="_blank" rel="noopener">
+            🔗 Tradução (Brasil Escola)
+        </a>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- SEÇÃO: RNA                                   -->
+    <!-- ============================================= -->
+    <section id="rna" class="info-section rna-section">
+        <h2>🧪 RNA — Ácido Ribonucleico</h2>
+        <p>
+            O RNA é a molécula responsável por <strong>sintetizar proteínas</strong> a partir
+            da informação contida no DNA. Ele possui <strong>fita simples</strong>.
+        </p>
+        <ul class="info-list">
+            <li><strong>Estrutura:</strong> fita simples de nucleotídeos.</li>
+            <li><strong>Açúcar:</strong> ribose.</li>
+            <li><strong>Bases:</strong> Adenina (A), Uracila (U), Citosina (C) e Guanina (G).</li>
+            <li><strong>Função:</strong> síntese de proteínas (transcrição e tradução).</li>
+            <li><strong>Tipos:</strong> RNA mensageiro (mRNA), transportador (tRNA) e ribossômico (rRNA).</li>
+        </ul>
+<!-- Link externo para fonte sobre RNA -->
+        <a class="external-link" href="https://brasilescola.uol.com.br/biologia/rna.htm" target="_blank" rel="noopener">
+            🔗 Saiba mais sobre RNA (Brasil Escola)
+        </a>
+    </section>
+
+
+
+    <section id="novos" class="info-section">
+        <h2>🧬 Estrutura ampliada do conteúdo de Biologia</h2>
+        <h3>2. Ácidos nucleicos</h3>
+        <ul class="info-list">
+            <li>Nucleotídeos (açúcar + fosfato + base nitrogenada)</li>
+            <li>DNA: armazena a informação genética</li>
+            <li>RNA: participa da expressão dessa informação</li>
+            <li>Bases: A, T, C, G (DNA) e A, U, C, G (RNA)</li>
+            <li>Complementaridade das bases</li>
+        </ul>
+        <h3>3. Estrutura e organização do DNA</h3>
+        <ul class="info-list"><li>Dupla hélice</li><li>Cromatina</li><li>Cromossomos</li><li>Genes</li><li>Genoma</li></ul>
+        <h3>4. Replicação do DNA</h3>
+        <ul class="info-list"><li>DNA polimerase</li><li>Fitas molde</li><li>Replicação semiconservativa</li></ul>
+        <h3>5. Enzimas</h3>
+        <ul class="info-list"><li>Sítio ativo</li><li>Substrato</li><li>Especificidade</li><li>Temperatura, pH e concentração</li></ul>
+        <h3>6. Expressão gênica</h3>
+        <ul class="info-list"><li>Transcrição</li><li>DNA → RNAm</li><li>RNA polimerase</li><li>Núcleo celular</li><li>RNAm, RNAt e RNAr</li></ul>
+        <h3>7. Tradução (síntese de proteínas)</h3>
+        <ul class="info-list"><li>Códon</li><li>Anticódon</li><li>Ribossomos</li><li>Aminoácidos</li><li>Ligação peptídica</li></ul>
+        <h3>8. Proteínas</h3>
+        <ul class="info-list"><li>Estruturas primária, secundária, terciária e quaternária</li><li>Enzimas</li><li>Hormônios</li><li>Anticorpos</li><li>Proteínas estruturais e de transporte</li></ul>
+        <h3>9. Metabolismo celular</h3>
+        <ul class="info-list"><li>Anabolismo</li><li>Catabolismo</li><li>ATP</li></ul>
+        <h3>10. Organização celular</h3>
+        <ul class="info-list"><li>Células procariontes e eucariontes</li><li>Membrana plasmática</li><li>Núcleo</li><li>Mitocôndrias</li><li>Ribossomos</li><li>Retículo endoplasmático</li><li>Complexo de Golgi</li></ul>
+        <h3>11. Divisão celular</h3>
+        <ul class="info-list"><li>Mitose</li><li>Meiose</li><li>Cromossomos homólogos</li><li>Crossing-over</li><li>Segregação dos cromossomos</li></ul>
+        <h3>12. Genética</h3>
+        <ul class="info-list"><li>Gene</li><li>Alelo</li><li>Genótipo</li><li>Fenótipo</li><li>Dominância e recessividade</li><li>Leis de Mendel</li><li>Codominância</li><li>Dominância incompleta</li><li>Herança ligada ao sexo</li><li>Sistema ABO e fator Rh</li></ul>
+        <h3>13. Mutações</h3>
+        <ul class="info-list"><li>Substituição</li><li>Inserção</li><li>Deleção</li><li>Silenciosa</li><li>Prejudicial</li><li>Benéfica</li></ul>
+        <h3>14. Doenças genéticas e alterações cromossômicas</h3>
+        <ul class="info-list"><li>Anemia falciforme</li><li>Fibrose cística</li><li>Hemofilia</li><li>Síndrome de Down</li><li>Síndrome de Turner</li><li>Síndrome de Klinefelter</li></ul>
+        <h3>15. Micro-organismos</h3>
+        <ul class="info-list"><li>Vírus</li><li>Bactérias</li><li>Fungos</li><li>Protozoários</li></ul>
+        <h3>16. Doenças infecciosas</h3>
+        <ul class="info-list"><li>Gripe</li><li>COVID-19</li><li>Dengue</li><li>Hepatites virais</li><li>Tuberculose</li><li>Tétano</li><li>Cólera</li><li>Candidíase</li><li>Pé de atleta</li><li>Malária</li><li>Leishmaniose</li><li>Doença de Chagas</li></ul>
+        <h3>17. Sistema imunológico</h3>
+        <ul class="info-list"><li>Imunidade inata</li><li>Imunidade adaptativa</li><li>Linfócitos B</li><li>Linfócitos T</li><li>Antígenos</li><li>Anticorpos</li><li>Memória imunológica</li></ul>
+        <h3>18. Vacinas</h3>
+        <ul class="info-list"><li>Apresentação de antígenos</li><li>Produção de anticorpos</li><li>Células de memória</li><li>Vírus atenuado</li><li>Vírus inativado</li><li>Subunidade proteica</li><li>Vetor viral</li><li>mRNA</li><li>Imunização ativa</li><li>Imunização passiva</li><li>Cobertura vacinal</li><li>Imunidade coletiva</li></ul>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- SEÇÃO: RECURSOS EXTERNOS                     -->
+    <!-- ============================================= -->
+    <section id="recursos" class="info-section resources-section">
+        <h2>📚 Recursos e Links Externos</h2>
+        <p>Explore materiais complementares sobre o tema em sites externos:</p>
+
+<!-- Lista de links externos para o navegador -->
+        <div class="resource-list">
+            <a href="https://brasilescola.uol.com.br/biologia/acidos-nucleicos.htm" target="_blank" rel="noopener">
+                Brasil Escola · Ácidos Nucleicos
+            </a>
+            <a href="https://brasilescola.uol.com.br/biologia/dna.htm" target="_blank" rel="noopener">
+                Brasil Escola · DNA
+            </a>
+            <a href="https://brasilescola.uol.com.br/biologia/rna.htm" target="_blank" rel="noopener">
+                Brasil Escola · RNA
+            </a>
+            <a href="https://brasilescola.uol.com.br/biologia/replicacao-dna.htm" target="_blank" rel="noopener">
+                Brasil Escola · Replicação do DNA
+            </a>
+            <a href="https://brasilescola.uol.com.br/biologia/transcricao.htm" target="_blank" rel="noopener">
+                Brasil Escola · Transcrição
+            </a>
+            <a href="https://brasilescola.uol.com.br/biologia/sintese-proteica.htm" target="_blank" rel="noopener">
+                Brasil Escola · Síntese Proteica
+            </a>
+            <a href="https://educacao.uol.com.br/disciplinas/biologia/acidos-nucleicos-dna-e-rna-e-suas-funcoes.htm" target="_blank" rel="noopener">
+                UOL Educação · Ácidos Nucleicos
+            </a>
+            <a href="https://educacao.uol.com.br/disciplinas/biologia/gene-veja-o-que-e-o-gene-e-como-funciona.htm" target="_blank" rel="noopener">
+                UOL Educação · Gene
+            </a>
+            <a href="https://pt.khanacademy.org/science/biology/dna-as-the-genetic-material" target="_blank" rel="noopener">
+                Khan Academy · DNA
+            </a>
+            <a href="https://www.todamateria.com.br/acidos-nucleicos/" target="_blank" rel="noopener">
+                Toda Matéria · Ácidos Nucleicos
+            </a>
+            <a href="https://www.todamateria.com.br/dna/" target="_blank" rel="noopener">
+                Toda Matéria · DNA
+            </a>
+            <a href="https://www.todamateria.com.br/rna/" target="_blank" rel="noopener">
+                Toda Matéria · RNA
+            </a>
+            <a href="https://revistapesquisa.fapesp.br/" target="_blank" rel="noopener">
+                Pesquisa FAPESP · Ciência
+            </a>
+            <a href="https://pt.wikipedia.org/wiki/%C3%81cido_nucleico" target="_blank" rel="noopener">
+                Wikipédia · Ácido Nucleico
+            </a>
+            <a href="https://pt.wikipedia.org/wiki/ADN" target="_blank" rel="noopener">
+                Wikipédia · DNA
+            </a>
+            <a href="https://www.sobiologia.com.br/conteudos/Genetica/acidonucleicos.php" target="_blank" rel="noopener">
+                Só Biologia · Ácidos Nucleicos
+            </a>
+        </div>
+    </section>
+
+
+    <!-- ============================================= -->
+    <!-- RODAPÉ DO SITE                               -->
+    <!-- ============================================= -->
+    <footer class="site-footer">
+<p>Trabalho de Biologia · Mapa conceitual sobre Ácidos Nucleicos, DNA e RNA</p>
+        <small>&copy; 2026 Pedro Carrocine / Rafael Anguel / Gustavo Silva  (peepedrin copyright)</small>
+    </footer>
+
+    <!-- ============================================= -->
+    <!-- MODAL DE DETALHES (pop-up interativo)        -->
+    <!-- ============================================= -->
+    <div id="modal" class="modal-overlay">
+        <div class="modal-box">
+            <button class="modal-close" id="modalClose">✖</button>
+            <h3 id="modalTitle"></h3>
+            <p id="modalText"></p>
+            <a id="modalLink" href="#" target="_blank" rel="noopener" class="modal-link">🔗 Ver mais</a>
+        </div>
+    </div>
+
+<!-- Biblioteca de animações GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <!-- Conexão com o script JavaScript -->
+    <script src="vsfd.js"></script>
+</body>
+</html>

